@@ -7,7 +7,7 @@ if(NOT DEFINED CMAKE_TOOLCHAIN_FILE AND DEFINED ENV{VCPKG_ROOT})
       CACHE STRING "vcpkg toolchain")
 endif()
 
-project(GP925_Rattrapage_Memory CXX)
+project(926_SFML_Rattrapage_Memory CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

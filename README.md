@@ -58,17 +58,17 @@ arrivé après l'heure est ignoré.
 ### 1. Forker le dépôt
 
 1. Connectez-vous à GitHub avec votre compte.
-2. Ouvrez <https://github.com/SAE-Geneve/GP925_Rattrapage_Memory>.
+2. Ouvrez <https://github.com/SAE-Geneve/926_SFML_Rattrapage_Memory>.
 3. Cliquez **Fork** (en haut à droite). *Owner* : votre compte. Gardez le nom du dépôt.
    Cliquez **Create fork**.
 
-Vous avez maintenant `https://github.com/<votre-compte>/GP925_Rattrapage_Memory` : c'est
+Vous avez maintenant `https://github.com/<votre-compte>/926_SFML_Rattrapage_Memory` : c'est
 **votre rendu**. Ne travaillez jamais sur le dépôt `SAE-Geneve`.
 
 ### 2. Cloner votre fork
 
 ```bash
-git clone https://github.com/<votre-compte>/GP925_Rattrapage_Memory.git
+git clone https://github.com/<votre-compte>/926_SFML_Rattrapage_Memory.git
 ```
 
 ### 3. Ouvrir et compiler
