@@ -1,4 +1,4 @@
-# GP-925 — Session de rattrapage C++ / SFML
+# GP-926 — Session de rattrapage C++ / SFML
 
 **Durée : 1 h 30.** Vous recevez un petit jeu de *Memory* en C++ / SFML 3 : seize cartes
 face cachée, on en retourne deux, elles restent visibles si elles font une paire, sinon elles
