@@ -10,6 +10,7 @@ class Card {
 
   static constexpr sf::Vector2f kSize{110.f, 140.f};
 
+  Card() = default;
   Card(int value, sf::Vector2f position);
 
   int value() const { return value_; }
@@ -20,7 +21,7 @@ class Card {
   void Draw(sf::RenderWindow& window, const sf::Font& font) const;
 
  private:
-  int value_;
+  int value_ = 0;
   sf::Vector2f position_;
   State state_ = State::kHidden;
 }

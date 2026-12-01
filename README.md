@@ -17,9 +17,9 @@ Le code tient en deux classes :
 
 | # | Tâche | Points |
 |---|---|---|
-| 1 | Corriger les **3 erreurs de syntaxe** qui empêchent la compilation | 3 × 2 |
-| 2 | Corriger l'**erreur d'exécution** qui fait planter le jeu au lancement | 6 |
-| 3 | Ajouter la **fonctionnalité** décrite plus bas | 6 |
+| 1 | Corriger les **3 erreurs de compilation** | 3 × 2 |
+| 2 | Corriger l'**erreur d'exécution** qui fait planter le jeu au lancement | 5 |
+| 3 | Ajouter la **fonctionnalité** décrite plus bas | 7 |
 | 4 | Un **commit par tâche**, poussé sur votre fork, messages clairs | 2 |
 |   | **Total** | **20** |
 
@@ -30,24 +30,31 @@ explication vaut la moitié des points.
 > Le compilateur affiche bien plus de trois erreurs : une seule faute en provoque souvent une
 > cascade. Corrigez toujours **la première**, puis recompilez.
 
-### La fonctionnalité à ajouter : compteur de coups et fin de partie
+### La fonctionnalité à ajouter : compteur de coups, fin de partie, relance
 
 1. Un **coup** = deux cartes retournées, qu'elles forment une paire ou non.
 2. Le texte en haut de la fenêtre (`Find the pairs`) est remplacé par le nombre de coups :
    `Moves: 0`, `Moves: 1`, …, mis à jour à chaque coup.
 3. Quand les **huit paires** sont trouvées, ce texte devient `You won in N moves!`.
+4. Le joueur **acquitte la victoire et relance** une partie, au choix :
+   - en appuyant sur la touche **`R`** ;
+   - ou en cliquant sur un **bouton `Play again`** que vous dessinez (un rectangle et un
+     texte SFML), affiché seulement en fin de partie.
+
+   Relancer, c'est une partie neuve : cartes **remélangées** et cachées, compteur à **0**.
+   Avant la fin de la partie, la touche ou le bouton ne fait rien.
 
 Le décompte et la détection de la victoire sont des **règles du jeu** : ils appartiennent à
-`Board`. `main.cc` ne fait que les afficher.
+`Board`. `main.cc` les affiche et gère la touche ou le bouton.
 
 ## Minutage conseillé
 
 | Début | Fin | Étape |
 |---|---|---|
 | 0:00 | 0:10 | Fork, clone, ouverture dans CLion, première compilation (qui échoue) |
-| 0:10 | 0:35 | Les 3 erreurs de syntaxe — un commit, un push |
-| 0:35 | 0:55 | L'erreur d'exécution — un commit, un push |
-| 0:55 | 1:25 | La fonctionnalité — un commit, un push |
+| 0:10 | 0:30 | Les 3 erreurs de compilation — un commit, un push |
+| 0:30 | 0:50 | L'erreur d'exécution — un commit, un push |
+| 0:50 | 1:25 | La fonctionnalité — un commit, un push |
 | 1:25 | 1:30 | Relecture, dernier push |
 
 **Poussez après chaque étape.** Seul ce qui est sur votre fork à 1:30 est corrigé ; un push
@@ -87,11 +94,12 @@ Le jeu se lance depuis le dossier de son exécutable (CLion le fait), où CMake 
 
 ```bash
 git add -A
-git commit -m "Corrige les trois erreurs de syntaxe"
+git commit -m "Corrige les trois erreurs de compilation"
 git push
 ```
 
-Puis `"Corrige le plantage au lancement"` et `"Ajoute le compteur de coups et la fin de partie"`.
+Puis `"Corrige le plantage au lancement"` et
+`"Ajoute le compteur de coups, la fin de partie et la relance"`.
 
 ### 5. Rendre
 

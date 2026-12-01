@@ -1,8 +1,6 @@
 #ifndef MEMORY_BOARD_H_
 #define MEMORY_BOARD_H_
 
-#include <vector>
-
 #include <SFML/Graphics.hpp>
 
 #include "card.h"
@@ -22,7 +20,7 @@ class Board {
   static constexpr int kRows = 4;
   static constexpr int kCardCount = kColumns * kRows;
 
-  std::vector<Card> cards_;
+  Card cards_[kCardCount];
   int first_ = -1;   // index of the first revealed card, -1 if none
   int second_ = -1;  // index of the second one while a wrong pair is shown
   sf::Clock reveal_clock_;

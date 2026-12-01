@@ -16,7 +16,7 @@ const sf::Color kFaceColors[] = {
 Card::Card(int value, sf::Vector2f position)
     : value_(value), position_(position) {}
 
-bool Card::Contains(sf::Vector2f point) const {
+bool Card::Contains(sf::Vector2f point) {
   return sf::FloatRect(position_, kSize).contains(point);
 }
 

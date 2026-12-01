@@ -13,15 +13,14 @@ const sf::Time kRevealDelay = sf::seconds(0.8f);
 }  // namespace
 
 Board::Board() {
-  std::vector<int> values;
-  for (int value = 0; value < kCardCount / 2; ++value) {
-    values.push_back(value);
-    values.push_back(value);
+  int values[kCardCount];
+  for (int pair = 0; pair <= kCardCount / 2; ++pair) {
+    values[2 * pair] = pair;
+    values[2 * pair + 1] = pair;
   }
-  std::shuffle(values.begin(), values.end(),
+  std::shuffle(values, values + kCardCount,
                std::mt19937(std::random_device{}()));
 
-  cards_.reserve(kCardCount);
   for (int i = 0; i < kCardCount; ++i) {
     const int column = i % kColumns;
     const int row = i / kColumns;
@@ -49,13 +48,13 @@ void Board::HandleClick(sf::Vector2f point) {
       first_ = -1;
     } else {
       second_ = i;
-      reveal_clock_.restart()
+      reveal_clock_.restart();
     }
     return;
   }
 }
 
-void Board::Update() {
+void Update() {
   if (second_ == -1 || reveal_clock_.getElapsedTime() < kRevealDelay) {
     return;
   }

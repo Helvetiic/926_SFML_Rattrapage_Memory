@@ -37,6 +37,6 @@ int main() {
     window.clear(sf::Color(20, 25, 35));
     board.Draw(window, font);
     window.draw(hud);
-    widnow.display();
+    window.display();
   }
 }
