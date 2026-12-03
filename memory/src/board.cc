@@ -5,10 +5,10 @@
 
 namespace {
 
-constexpr float kMargin = 40.f;
-constexpr float kTop = 90.f;
-constexpr float kGap = 20.f;
-const sf::Time kRevealDelay = sf::seconds(0.8f);
+  constexpr float kMargin = 40.f;
+  constexpr float kTop = 90.f;
+  constexpr float kGap = 20.f;
+  const sf::Time kRevealDelay = sf::seconds(0.8f);
 
 }  // namespace
 
@@ -54,7 +54,8 @@ void Board::HandleClick(sf::Vector2f point) {
   }
 }
 
-void Update() {
+// il manquait Board:: donc Update n'etait pas la fonction de la classe
+void Board::Update() {
   if (second_ == -1 || reveal_clock_.getElapsedTime() < kRevealDelay) {
     return;
   }
