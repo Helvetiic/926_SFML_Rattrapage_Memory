@@ -5,14 +5,18 @@
 
 namespace {
 
-  constexpr float kMargin = 40.f;
-  constexpr float kTop = 90.f;
-  constexpr float kGap = 20.f;
-  const sf::Time kRevealDelay = sf::seconds(0.8f);
+constexpr float kMargin = 40.f;
+constexpr float kTop = 90.f;
+constexpr float kGap = 20.f;
+const sf::Time kRevealDelay = sf::seconds(0.8f);
 
 }  // namespace
 
 Board::Board() {
+  Reset();
+}
+
+void Board::Reset() {
   int values[kCardCount];
   // avec <= la boucle allait trop loin et ecrivait en dehors du tableau values
   for (int pair = 0; pair < kCardCount / 2; ++pair) {
@@ -29,6 +33,11 @@ Board::Board() {
                                 kTop + row * (Card::kSize.y + kGap));
     cards_[i] = Card(values[i], position);
   }
+
+  first_ = -1;
+  second_ = -1;
+  moves_ = 0;
+  pairs_found_ = 0;
 }
 
 void Board::HandleClick(sf::Vector2f point) {
@@ -47,9 +56,12 @@ void Board::HandleClick(sf::Vector2f point) {
       cards_[first_].set_state(Card::State::kMatched);
       card.set_state(Card::State::kMatched);
       first_ = -1;
+      moves_++;
+      pairs_found_++;
     } else {
       second_ = i;
       reveal_clock_.restart();
+      moves_++;
     }
     return;
   }

@@ -1,5 +1,6 @@
 #include <iostream>
 #include <optional>
+#include <string>
 
 #include <SFML/Graphics.hpp>
 
@@ -17,22 +18,32 @@ int main() {
   }
 
   Board board;
-  sf::Text hud(font, "Find the pairs", 30);
+  sf::Text hud(font, "Moves: 0", 30);
   hud.setPosition({40.f, 28.f});
 
   while (window.isOpen()) {
     while (const std::optional event = window.pollEvent()) {
       if (event->is<sf::Event::Closed>()) {
         window.close();
+      } else if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
+        if (key->code == sf::Keyboard::Key::R && board.IsWon()) {
+          board.Reset();
+        }
       } else if (const auto* click =
                      event->getIf<sf::Event::MouseButtonPressed>()) {
         if (click->button == sf::Mouse::Button::Left) {
           board.HandleClick(window.mapPixelToCoords(click->position));
         }
-      }
+                     }
     }
 
     board.Update();
+
+    if (board.IsWon()) {
+      hud.setString("You won in " + std::to_string(board.GetMoves()) + " moves!");
+    } else {
+      hud.setString("Moves: " + std::to_string(board.GetMoves()));
+    }
 
     window.clear(sf::Color(20, 25, 35));
     board.Draw(window, font);
