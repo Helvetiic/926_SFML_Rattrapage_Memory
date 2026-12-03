@@ -14,7 +14,8 @@ namespace {
 
 Board::Board() {
   int values[kCardCount];
-  for (int pair = 0; pair <= kCardCount / 2; ++pair) {
+  // avec <= la boucle allait trop loin et ecrivait en dehors du tableau values
+  for (int pair = 0; pair < kCardCount / 2; ++pair) {
     values[2 * pair] = pair;
     values[2 * pair + 1] = pair;
   }
